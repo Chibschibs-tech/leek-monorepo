@@ -1,0 +1,12 @@
+{
+  "name": "@leek/ui",
+  "version": "1.0.0",
+  "main": "index.tsx",
+  "types": "index.tsx",
+  "peerDependencies": {
+    "react": ">=18.0.0"
+  },
+  "dependencies": {
+    "@leek/theme": "workspace:*"
+  }
+}

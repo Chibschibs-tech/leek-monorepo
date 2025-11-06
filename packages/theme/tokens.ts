@@ -1,0 +1,30 @@
+export const tokens = {
+  colors: {
+    primary: "#3F7952",
+    primaryDark: "#356A47",
+    primaryTint: "#6AA684",
+    orange: "#FF8A3D",
+    bg: "#F8FAFC",
+    ink: "#0B1220",
+    ink2: "#334155",
+    ink3: "#64748B",
+    border: "#E5E9F0",
+    soft: "#EEF7F2",
+    soft2: "#DCEFE5",
+  },
+  radius: {
+    sm: 8,
+    md: 12,
+    lg: 20,
+    xl: 28,
+    pill: 999,
+  },
+  spacing: {
+    xs: 4,
+    sm: 8,
+    md: 12,
+    lg: 16,
+    xl: 24,
+    "2xl": 32,
+  },
+};

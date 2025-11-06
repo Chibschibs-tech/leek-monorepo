@@ -1,0 +1,14 @@
+{
+  "name": "@leek/mobile",
+  "private": true,
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "dev": "expo start"
+  },
+  "dependencies": {
+    "react": "18.2.0",
+    "react-native": "0.76.0",
+    "expo": "^51.0.0"
+  }
+}

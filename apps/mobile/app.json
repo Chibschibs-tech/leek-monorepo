@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "Leek",
+    "slug": "leek",
+    "scheme": "leek",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "updates": {
+      "enabled": true
+    }
+  }
+}

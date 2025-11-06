@@ -1,0 +1,135 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  phone     String   @unique
+  email     String?  @unique
+  name      String?
+  roles     String[] @default(["customer"])
+  orders    Order[]
+  addresses Address[]
+  createdAt DateTime @default(now())
+}
+
+model Category {
+  id        String     @id @default(cuid())
+  slug      String     @unique
+  name      String
+  parentId  String?
+  parent    Category?  @relation("CategoryToCategory", fields: [parentId], references: [id])
+  children  Category[] @relation("CategoryToCategory")
+  products  Product[]
+  createdAt DateTime   @default(now())
+}
+
+model Product {
+  id           String     @id @default(cuid())
+  slug         String     @unique
+  title        String
+  subtitle     String?
+  description  String?
+  brand        String?
+  categoryId   String?
+  category     Category?  @relation(fields: [categoryId], references: [id])
+  priceMAD     Int
+  compareAtMAD Int?
+  tags         String[]
+  active       Boolean    @default(true)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  inventory    Inventory?
+  orderItems   OrderItem[]
+}
+
+model Inventory {
+  id        String   @id @default(cuid())
+  productId String   @unique
+  stock     Int      @default(0)
+  reserved  Int      @default(0)
+  updatedAt DateTime @updatedAt
+  product   Product  @relation(fields: [productId], references: [id])
+}
+
+model Address {
+  id        String   @id @default(cuid())
+  userId    String
+  label     String?
+  line1     String
+  line2     String?
+  city      String
+  notes     String?
+  user      User     @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Order {
+  id           String       @id @default(cuid())
+  userId       String
+  status       String
+  currency     String       @default("MAD")
+  totalMAD     Int
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  user         User         @relation(fields: [userId], references: [id])
+  items        OrderItem[]
+}
+
+model OrderItem {
+  id           String  @id @default(cuid())
+  orderId      String
+  productId    String
+  quantity     Int
+  unitPriceMAD Int
+  totalMAD     Int
+  order        Order   @relation(fields: [orderId], references: [id])
+  product      Product @relation(fields: [productId], references: [id])
+}
+
+model PaymentIntent {
+  id          String  @id @default(cuid())
+  provider    String
+  status      String
+  amountMAD   Int
+  returnUrl   String
+  webhookState Json
+}
+
+model PaymentMethod {
+  id        String   @id @default(cuid())
+  code      String   @unique
+  label     String
+  enabled   Boolean  @default(true)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+}
+
+model LandingTemplate {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  schema      Json
+  createdAt   DateTime @default(now())
+}
+
+model LandingPage {
+  id             String           @id @default(cuid())
+  slug           String           @unique
+  title          String
+  status         String           @default("draft")
+  templateId     String?
+  template       LandingTemplate? @relation(fields: [templateId], references: [id])
+  seoTitle       String?
+  seoDescription String?
+  blocks         Json
+  publishedAt    DateTime?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}

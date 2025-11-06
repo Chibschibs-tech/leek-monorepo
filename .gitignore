@@ -1,0 +1,12 @@
+node_modules
+dist
+build
+.next
+.expo
+.expo-shared
+.idea
+.DS_Store
+.env*
+npm-debug.log*
+pnpm-debug.log*
+coverage
